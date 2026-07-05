@@ -1,0 +1,68 @@
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 80px;
+  min-height: 80px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  margin: 5px;
+  transition: all 150ms ease-in-out;
+}
+
+.cell-x,
+.cell-o {
+  animation: clickEffect 300ms;
+  cursor: not-allowed;
+}
+
+.cell-x svg {
+  color: #ff9e20;
+  filter: drop-shadow(0px 0px 10px rgba(255, 158, 32, 0.5));
+}
+
+.cell-o svg {
+  color: #215e61;
+  filter: drop-shadow(0px 0px 10px rgba(33, 94, 97, 0.5));
+}
+
+.cell-empty {
+  animation-delay: calc(var(--cell-index, 0) * 50ms);
+}
+
+.player-turn .cell-empty {
+  cursor: pointer;
+}
+
+.player-turn:hover .cell-empty {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: 0px 0px 10px rgba(92, 103, 110, 0.568);
+}
+
+.winner-cell {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.1);
+  animation: jumpEffect 2s infinite;
+  animation-delay: calc(var(--winner-cell-index, 0) * 300ms);
+  cursor: not-allowed;
+  transition:
+    all 0.3s,
+    box-shadow 0.3s;
+}
+
+@keyframes jumpEffect {
+  0% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-5px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+}

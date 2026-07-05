@@ -1,0 +1,76 @@
+.symbol-picker {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.symbol-picker-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.symbol-button {
+  position: relative;
+  height: 160px;
+  width: 160px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  transition: all 150ms ease-in-out;
+  font-weight: 600;
+}
+
+.symbol-button:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.symbol-label {
+  text-align: center;
+  color: #ffffffd5;
+  padding-top: 10px;
+  opacity: 0.2;
+  transition: opacity 150ms ease-in-out;
+}
+
+.symbol-button:hover .symbol-label {
+  opacity: 1;
+}
+
+.symbol-button svg {
+  width: 75px;
+  height: 75px;
+  padding: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  transition: all 150ms ease-in-out;
+}
+
+.symbol-button:hover svg {
+  transform: scale(1.05);
+}
+
+.symbol-x:hover {
+  color: #ff9e20;
+  box-shadow: 0px 0px 40px rgba(255, 158, 32, 0.2);
+  border-color: rgba(255, 158, 32, 0.5);
+}
+
+.symbol-x:hover svg {
+  color: #ff9e20;
+  filter: drop-shadow(0px 0px 20px rgba(255, 158, 32, 0.8));
+}
+
+.symbol-o:hover {
+  color: #215e61;
+  box-shadow: 0px 0px 40px rgba(33, 94, 97, 0.2);
+  border-color: rgba(33, 94, 97, 0.5);
+}
+
+.symbol-o:hover svg {
+  color: #215e61;
+  filter: drop-shadow(0px 0px 20px rgba(33, 94, 97, 0.8));
+}

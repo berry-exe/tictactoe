@@ -1,0 +1,63 @@
+.play-again-button {
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-block;
+  margin: 4px 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    all 0.3s,
+    box-shadow 0.3s;
+
+  animation: fadeIn 300ms ease-out 400ms both;
+}
+
+.play-again-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.end-board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.winner-message,
+.draw-message {
+  padding: 20px;
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffffd5;
+  text-align: center;
+  animation: clickEffect 300ms ease-out forwards;
+}
+
+.winner-computer {
+  transition: all 0.3s ease-in-out;
+  text-shadow:
+    -2px -2px 0px rgba(255, 71, 87, 0.5),
+    2px 2px 0px rgba(0, 217, 255, 0.5);
+}
+
+.winner-player {
+  transition: all 0.3s ease-in-out;
+  text-shadow:
+    0px 5px 1px rgba(255, 255, 255, 0.2),
+    0px 10px 3px rgba(255, 255, 255, 0.1),
+    0px 15px 6px rgba(255, 255, 255, 0.05);
+}

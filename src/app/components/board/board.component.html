@@ -1,0 +1,29 @@
+<div class="board-container">
+  <div
+    class="board"
+    [style.--grid-size]="gameStateService.boardSize"
+    [style.--board-pointer-events]="gameStateService.isPlayerTurn() ? 'auto' : 'none'"
+  >
+    @for (symbol of gameStateService.board(); track $index) {
+      <button class="board-cell" (click)="setPlayerCell($index)">
+        <app-cell
+          [symbol]="symbol"
+          [index]="$index"
+          [winnerCells]="gameStateService.winnerCells()"
+          [isDisabled]="!gameStateService.isPlayerTurn() || gameStateService.winnerSymbol() != null"
+        ></app-cell>
+      </button>
+    }
+  </div>
+
+  @if (
+    !gameStateService.isPlayerTurn() &&
+    !gameStateService.winnerSymbol() &&
+    gameStateService.currentGamePhase() == GamePhaseEnum.PLAYING
+  ) {
+    <div class="computer-turn-message">
+      <div class="loader"></div>
+      Computer is thinking...
+    </div>
+  }
+</div>

@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="game-phase-indicator">
+    <div class="game-title">TIC TAC TOE</div>
+    @if (isGameStart()) {
+      <div>Pick a symbol to start the game</div>
+    }
+
+    @if (isGameOngoing()) {
+      <div>
+        Current Turn:
+        {{ currentTurnSymbol() === gameStateService.playerSymbol() ? 'Player' : 'Computer' }}
+      </div>
+    }
+
+    @if (isGameEnded()) {
+      <div>Game Over</div>
+    }
+  </div>
+  <div class="game-container">
+    @if (isGameStart()) {
+      <app-symbol-picker class="fade-in"></app-symbol-picker>
+    }
+
+    @if (isGameOngoing() || isGameEnded()) {
+      <app-board class="fade-in"></app-board>
+    }
+
+    @if (isGameEnded()) {
+      <app-end-board class="fade-in"></app-end-board>
+    }
+  </div>
+</div>

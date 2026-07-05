@@ -1,0 +1,14 @@
+<div class="end-board-container">
+  @if (gameStateService.winnerSymbol() != null) {
+    <div class="winner-message">
+      @if (gameStateService.winnerSymbol() == gameStateService.playerSymbol()) {
+        <span class="winner-label winner-player">You won ! 🎉</span>
+      } @else {
+        <span class="winner-label winner-computer">Computer won ! 🤖</span>
+      }
+    </div>
+  } @else {
+    <div class="draw-message">It's a draw !</div>
+  }
+  <button class="play-again-button" (click)="resetGame()">New Game</button>
+</div>

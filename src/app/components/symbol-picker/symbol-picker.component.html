@@ -1,0 +1,21 @@
+<div class="symbol-picker">
+  <div class="symbol-picker-buttons">
+    <button class="symbol-button symbol-x" (click)="pickPlayerSymbol(SymbolEnum.X)">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M 10,10 L 90,90 M 90,10 L 10,90"
+          stroke="currentColor"
+          stroke-width="15"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div class="symbol-label">You play first</div>
+    </button>
+    <button class="symbol-button symbol-o" (click)="pickPlayerSymbol(SymbolEnum.O)">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="15" fill="none" />
+      </svg>
+      <div class="symbol-label">Computer plays first</div>
+    </button>
+  </div>
+</div>
